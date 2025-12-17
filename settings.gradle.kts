@@ -21,3 +21,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Project Lumos"
 include(":app")
+include(":shared")

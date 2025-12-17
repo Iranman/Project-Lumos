@@ -1,4 +1,4 @@
-package com.example.projectlumos.ui.theme
+package com.iranman.lumos.ui.theme
 
 import androidx.compose.ui.graphics.Color
 

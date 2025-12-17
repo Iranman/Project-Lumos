@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.projectlumos"
+    namespace = "com.iranman.lumos"
     compileSdk {
         version = release(36)
     }
 
     defaultConfig {
-        applicationId = "com.example.projectlumos"
+        applicationId = "com.iranman.lumos"
         minSdk = 28
         targetSdk = 36
         versionCode = 1
@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(project(":shared"))
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)

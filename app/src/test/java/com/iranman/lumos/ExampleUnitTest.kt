@@ -1,4 +1,4 @@
-package com.example.projectlumos
+package com.iranman.lumos
 
 import org.junit.Test
 
