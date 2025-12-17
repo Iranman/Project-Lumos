@@ -9,10 +9,12 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.iranman.lumos.ui.theme.ProjectLumosTheme
-import com.iranman.lumos.shared.greeting
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,9 +22,15 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             ProjectLumosTheme {
+                val vm: PlexStatusViewModel = viewModel()
+                val status = vm.status.collectAsState()
+
+                LaunchedEffect(Unit) {
+                    vm.connect()
+                }
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = greeting(),
+                        name = status.value,
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
