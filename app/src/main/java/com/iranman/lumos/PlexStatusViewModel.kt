@@ -2,28 +2,41 @@ package com.iranman.lumos
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.iranman.lumos.shared.plex.PlexClient
+import com.iranman.lumos.shared.plex.PlexAuth
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
+sealed class PlexAuthUiState {
+    data object Idle : PlexAuthUiState()
+    data class WaitingForApproval(val code: String, val url: String) : PlexAuthUiState()
+    data class Authenticated(val authToken: String) : PlexAuthUiState()
+    data class Error(val message: String) : PlexAuthUiState()
+}
+
 class PlexStatusViewModel : ViewModel() {
 
-    private val _status = MutableStateFlow("Connecting to Plex...")
-    val status = _status.asStateFlow()
+    private val _uiState = MutableStateFlow<PlexAuthUiState>(PlexAuthUiState.Idle)
+    val uiState = _uiState.asStateFlow()
 
-    // WARNING: Replace with your actual Plex server details
-    private val plexClient = PlexClient(
-        baseUrl = "http://192.168.0.250:32400",
-        token = "REDACTED"
+    // WARNING: Replace with your actual Plex app details
+    private val plexAuth = PlexAuth(
+        product = "Project Lumos",
+        clientId = "YOUR_CLIENT_ID" // This can be a random string
     )
 
-    fun connect() {
+    fun startAuthentication() {
         viewModelScope.launch {
-            _status.value = try {
-                plexClient.getServerIdentityRaw()
+            try {
+                val pinResponse = plexAuth.requestPin()
+                val approveUrl = plexAuth.buildApproveUrl(pinResponse.code)
+                _uiState.value = PlexAuthUiState.WaitingForApproval(pinResponse.code, approveUrl)
+
+                val token = plexAuth.pollForToken(pinResponse.id)
+                _uiState.value = PlexAuthUiState.Authenticated(token)
+
             } catch (e: Exception) {
-                e.message ?: "An unknown error occurred"
+                _uiState.value = PlexAuthUiState.Error(e.message ?: "An unknown error occurred")
             }
         }
     }
