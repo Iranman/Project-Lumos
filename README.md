@@ -1,24 +1,38 @@
 # Project Lumos
-Netflix-style Android TV client powered by Plex (unofficial).
 
-## Overview
-Project Lumos is a TV-first browsing experience inspired by Netflix-style rows, designed for Android TV.
-It uses a shared Kotlin Multiplatform core to support future iOS and web clients.
+**Project Lumos** is a Kotlin Multiplatform proof-of-concept exploring a TV-first media experience and Plex API integration.
 
-## Goals
-- Android TV-first UX (D-pad focus, smooth rows)
-- Plex-powered library browsing (metadata + artwork)
-- Shared core logic via Kotlin Multiplatform
-- MVP playback via handoff (future: native playback)
+The project focuses on clean architecture, shared business logic, and modern Android TV UI patterns rather than full playback implementation.
 
-## Architecture (planned)
-- Android TV UI: Jetpack Compose (TV-optimized)
-- Shared core: Kotlin Multiplatform (Plex API, models, caching)
-- Playback: Plex handoff for MVP
+## Key Features
+- Kotlin Multiplatform shared core (networking, models, logic)
+- Android TV app built with Jetpack Compose
+- Plex PIN-based authentication flow
+- Plex server discovery (LAN vs remote)
+- Modular architecture designed for future expansion
 
-## Status
-✅ Step 1: Android TV emulator running + app launching
+## Tech Stack
+- Kotlin Multiplatform (KMP)
+- Jetpack Compose (Android TV)
+- Ktor (HTTP networking)
+- Coroutines & StateFlow
+- Gradle Kotlin DSL
 
-## Roadmap
-See `docs/roadmap.md`.
+## Project Status
+This project is a **work in progress** and currently serves as:
+- a technical exploration of Plex APIs
+- a demonstration of KMP architecture
+- a foundation for future metadata and server-side tooling
 
+Playback is intentionally delegated to the official Plex app.
+
+## Why This Project
+Plex’s APIs expose powerful capabilities that are difficult to explore without a real client.  
+Project Lumos exists to experiment with:
+- authentication
+- discovery
+- metadata workflows
+- TV-first UX constraints
+
+## Disclaimer
+Project Lumos is an **unofficial project** and is not affiliated with Plex, Inc.

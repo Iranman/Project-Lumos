@@ -19,10 +19,9 @@ class PlexStatusViewModel : ViewModel() {
     private val _uiState = MutableStateFlow<PlexAuthUiState>(PlexAuthUiState.Idle)
     val uiState = _uiState.asStateFlow()
 
-    // WARNING: Replace with your actual Plex app details
     private val plexAuth = PlexAuth(
         product = "Project Lumos",
-        clientId = "YOUR_CLIENT_ID" // This can be a random string
+        clientId = BuildConfig.PLEX_CLIENT_ID
     )
 
     fun startAuthentication() {

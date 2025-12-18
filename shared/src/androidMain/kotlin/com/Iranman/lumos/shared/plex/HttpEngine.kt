@@ -1,4 +1,4 @@
-package com.iranman.lumos.shared.plex
+package com.Iranman.lumos.shared.plex
 
 import io.ktor.client.engine.HttpClientEngine
 import io.ktor.client.engine.okhttp.OkHttp

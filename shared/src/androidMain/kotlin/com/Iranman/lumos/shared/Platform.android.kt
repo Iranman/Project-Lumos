@@ -1,3 +1,3 @@
-package com.iranman.lumos.shared
+package com.Iranman.lumos.shared
 
 actual fun platform() = "Android"
